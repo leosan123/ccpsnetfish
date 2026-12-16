@@ -1,0 +1,12 @@
+"name": "ccpsnetfish",
+"compatibility_date": "2026-12-16",
+assets": {
+"directory": "./dist",
+  "exclude": [
+    "node_modules",
+    "wrangler.toml",
+    "wrangler.jsonc",
+    "package-lock.json",
+    "package.json"
+  ]
+},
