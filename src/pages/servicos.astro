@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const services = [
+  {
+    id: 'redes',
+    title: 'Redes e soluções para pesca',
+    description:
+      'Fornecimento de redes e itens voltados à operação pesqueira, com orientação para ajudar você a escolher a opção mais adequada ao tipo de uso e às condições de trabalho.',
+    bullets: [
+      'Indicação conforme a aplicação',
+      'Foco em resistência e durabilidade',
+      'Apoio na escolha da solução'
+    ],
+    icon: 'net'
+  },
+  {
+    id: 'aquicultura',
+    title: 'Soluções para aquicultura',
+    description:
+      'Apoio para quem atua com cultivo e produção em ambiente aquático, oferecendo soluções que contribuem para uma operação segura, organizada e eficiente.',
+    bullets: [
+      'Soluções para rotina de cultivo',
+      'Atenção à segurança operacional',
+      'Orientação prática para o dia a dia'
+    ],
+    icon: 'aqua'
+  },
+  {
+    id: 'atendimento',
+    title: 'Atendimento técnico e consultivo',
+    description:
+      'Cada cliente tem uma realidade diferente. Por isso, nosso atendimento começa pela escuta: entendemos sua necessidade para recomendar a melhor alternativa com clareza.',
+    bullets: [
+      'Atendimento próximo e humano',
+      'Recomendação transparente',
+      'Acompanhamento antes e após o pedido'
+    ],
+    icon: 'support'
+  },
+  {
+    id: 'sob-medida',
+    title: 'Fornecimento conforme a necessidade',
+    description:
+      'Buscamos a solução mais adequada para o seu cenário, considerando objetivo, condições de uso e prioridade da operação para evitar escolhas inadequadas.',
+    bullets: [
+      'Avaliação da necessidade real',
+      'Soluções alinhadas ao seu contexto',
+      'Compromisso com custo-benefício'
+    ],
+    icon: 'custom'
+  }
+];
+
+const servicesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Soluções para pesca e aquicultura',
+  provider: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url
+  },
+  areaServed: 'BR',
+  url: new URL('/servicos/', site.url).toString(),
+  description: 'Fornecimento de redes e soluções para pesca e aquicultura, com atendimento consultivo e foco em qualidade.',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços CCPS NetFish',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title,
+        description: s.description
+      }
+    }))
+  }
+};
+---
+
+<BaseLayout
+  title="Serviços"
+  description={`Conheça os serviços da ${site.name}: soluções em redes, apoio para aquicultura e atendimento consultivo para sua operação.`}
+  schema={servicesSchema}
+>
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Serviços</span>
+      </nav>
+      <p class="eyebrow">Nossos serviços</p>
+      <h1>Soluções pensadas para a realidade da sua operação.</h1>
+      <p>
+        Oferecemos produtos e atendimento para apoiar a pesca e a aquicultura com qualidade, segurança e
+        orientação prática.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">O que fazemos</p>
+        <h2>Atendimento completo para quem precisa de confiança no dia a dia.</h2>
+        <p>Da escolha do produto ao acompanhamento, trabalhamos para entregar a solução certa para cada necessidade.</p>
+      </div>
+
+      <div class="grid-2">
+        {services.map((service) => (
+          <article class="service-card" id={service.id}>
+            <div class="card-icon" aria-hidden="true">
+              {service.icon === 'net' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 12h16M4 19h16M7 5v14M12 5v14M17 5v14" stroke-linecap="round"/></svg>
+              )}
+              {service.icon === 'aqua' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-3 3.5-6 6.8-6 10.2a6 6 0 1 0 12 0C18 9.8 15 6.5 12 3Z"/><path d="M8 14c.8 1.4 2.2 2.3 4 2.3" stroke-linecap="round"/></svg>
+              )}
+              {service.icon === 'support' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21a9 9 0 1 0-9-9"/><path d="M3 21l3.4-1A9 9 0 0 1 3 17.6L3 21Z"/><path d="M8 10h8M8 14h5" stroke-linecap="round"/></svg>
+              )}
+              {service.icon === 'custom' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6 8 12l-3 1 1-3 6-6a2.1 2.1 0 1 1 3 3Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20h14" stroke-linecap="round"/></svg>
+              )}
+            </div>
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+            <ul class="feature-list">
+              {service.bullets.map((b) => (
+                <li class="feature-item">
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container split reverse">
+      <div class="split-media">
+        <div class="media-frame">
+          <img src="/images/about-placeholder.svg" alt="Operação de aquicultura com estrutura sobre a água" width="1200" height="900" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="split-content">
+        <p class="eyebrow">Nosso diferencial</p>
+        <h2>Não é só sobre fornecer. É sobre acertar na escolha.</h2>
+        <p>
+          Sabemos que cada operação tem desafios diferentes. Por isso, nosso foco está em entender o contexto
+          de uso e indicar uma solução que faça sentido para o seu trabalho.
+        </p>
+        <p>
+          Esse cuidado reduz improviso, traz mais segurança para a rotina e ajuda você a ter um resultado melhor
+          com o investimento que faz.
+        </p>
+        <a class="btn btn-primary" href="/contato/">Pedir orientação</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div class="cta-copy">
+        <p class="eyebrow">Atendimento personalizado</p>
+        <h2>Não encontrou exatamente o que precisa?</h2>
+        <p>Fale com a gente. Vamos entender sua demanda e indicar a melhor solução para a sua operação.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/contato/">Solicitar contato</a>
+        <a class="btn btn-outline-light" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>Ligar agora</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

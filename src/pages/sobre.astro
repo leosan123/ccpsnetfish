@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const values = [
+  {
+    title: 'Confiança',
+    text: 'Construímos relações transparentes, com responsabilidade no que fornecemos e no que orientamos.'
+  },
+  {
+    title: 'Qualidade',
+    text: 'Buscamos soluções que entreguem desempenho e durabilidade no uso real da pesca e da aquicultura.'
+  },
+  {
+    title: 'Proximidade',
+    text: 'Ouvimos cada cliente para entender o contexto da operação e oferecer um atendimento humano e direto.'
+  },
+  {
+    title: 'Responsabilidade',
+    text: 'Atuamos com seriedade, respeito às pessoas e cuidado com o ambiente onde nossos clientes trabalham.'
+  }
+];
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Sobre a ${site.name}`,
+  url: new URL('/sobre/', site.url).toString(),
+  description: `Conheça a ${site.name}, nossa forma de trabalhar e nosso compromisso com soluções confiáveis para pesca e aquicultura.`,
+  inLanguage: site.lang,
+  about: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url
+  }
+};
+---
+
+<BaseLayout
+  title="Sobre"
+  description={`Conheça a ${site.name}, nossa história, valores e compromisso com soluções profissionais para pesca e aquicultura.`}
+  schema={aboutSchema}
+>
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Sobre</span>
+      </nav>
+      <p class="eyebrow">Sobre a {site.name}</p>
+      <h1>Uma parceria construída com trabalho sério e confiança.</h1>
+      <p>
+        Atuamos para apoiar quem vive da pesca e da aquicultura com soluções confiáveis, atendimento próximo
+        e compromisso com resultado.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-content">
+        <p class="eyebrow">Nossa essência</p>
+        <h2>Feitos para entender a rotina de quem trabalha na água.</h2>
+        <p>
+          A {site.name} existe para facilitar o dia a dia de produtores e profissionais do setor.
+          Sabemos que cada operação tem suas particularidades — e que a escolha certa faz diferença na segurança,
+          na produtividade e na tranquilidade do trabalho.
+        </p>
+        <p>
+          Por isso, trabalhamos com uma postura simples e direta: ouvir, orientar e entregar soluções adequadas.
+          Valorizamos relações duradouras, construídas com transparência, qualidade e respeito.
+        </p>
+        <p>
+          Nosso compromisso é estar perto do cliente, entendendo sua necessidade real e oferecendo suporte
+          antes, durante e depois do fornecimento.
+        </p>
+      </div>
+      <div class="split-media">
+        <div class="media-frame tall">
+          <img src="/images/about-placeholder.svg" alt="Ambiente de aquicultura representando a atuação da CCPS NetFish" width="1200" height="900" loading="lazy" decoding="async" />
+        </div>
+        <div class="media-accent left" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container split">
+      <div class="split-media">
+        <div class="media-frame">
+          <img src="/images/hero-placeholder.svg" alt="Detalhe de rede de pesca em ambiente profissional" width="1200" height="900" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="split-content">
+        <p class="eyebrow">O que nos guia</p>
+        <h2>Princípios que orientam nosso trabalho.</h2>
+        <div class="pillars">
+          {values.map((value) => (
+            <div class="pillar">
+              <h3><span class="dot" aria-hidden="true"></span>{value.title}</h3>
+              <p>{value.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Como trabalhamos</p>
+        <h2>Atendimento claro, do primeiro contato à entrega.</h2>
+        <p>Nosso processo é simples para que você tenha segurança na escolha e agilidade no atendimento.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <h3>Escuta</h3>
+          <p>Entendemos sua necessidade, o contexto de uso e o objetivo da sua operação.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <h3>Orientação</h3>
+          <p>Indicamos a solução mais adequada com transparência e foco no que funciona na prática.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <h3>Fornecimento</h3>
+          <p>Organizamos o atendimento com cuidado, agilidade e compromisso com a qualidade.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">04</span>
+          <h3>Acompanhamento</h3>
+          <p>Seguimos próximos para apoiar e construir uma parceria de longo prazo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div class="cta-copy">
+        <p class="eyebrow">Conte com a CCPS NetFish</p>
+        <h2>Vamos entender o que sua operação precisa.</h2>
+        <p>Estamos prontos para atender com atenção e indicar a solução mais adequada para o seu negócio.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/contato/">Fale com a equipe</a>
+        <a class="btn btn-outline-light" href="/servicos/">Ver serviços</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

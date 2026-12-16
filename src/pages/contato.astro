@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Contato - ${site.name}`,
+  url: new URL('/contato/', site.url).toString(),
+  description: `Entre em contato com a ${site.name} para tirar dúvidas, solicitar orientação ou pedir um orçamento.`,
+  inLanguage: site.lang,
+  mainEntity: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    telephone: site.phone,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: site.phone,
+        email: site.email,
+        contactType: 'customer service',
+        availableLanguage: ['Portuguese']
+      }
+    ]
+  }
+};
+---
+
+<BaseLayout
+  title="Contato"
+  description={`Fale com a ${site.name}. Tire dúvidas, peça orientação e solicite um orçamento para sua operação de pesca ou aquicultura.`}
+  schema={contactSchema}
+>
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Contato</span>
+      </nav>
+      <p class="eyebrow">Contato</p>
+      <h1>Vamos conversar sobre a sua necessidade.</h1>
+      <p>
+        Entre em contato para tirar dúvidas, pedir orientação ou solicitar um orçamento. A equipe da {site.name}
+        está pronta para atender você.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <aside class="contact-info-panel" aria-label="Informações de contato">
+        <p class="eyebrow">Fale com a gente</p>
+        <h2>Atendimento próximo, do jeito que o seu negócio precisa.</h2>
+        <p>
+          Conte pra gente o que você procura. Vamos entender sua demanda e indicar a melhor solução com clareza e agilidade.
+        </p>
+
+        <div class="contact-channels">
+          <div class="channel">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+            </div>
+            <div>
+              <span class="channel-label">Telefone / WhatsApp</span>
+              <p class="channel-value"><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phoneDisplay}</a></p>
+              <span class="channel-note">Atendimento em horário comercial</span>
+            </div>
+          </div>
+
+          <div class="channel">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m22 7-9.4 6.5a1 1 0 0 1-1.2 0L2 7"/></svg>
+            </div>
+            <div>
+              <span class="channel-label">E-mail</span>
+              <p class="channel-value"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+              <span class="channel-note">Respondemos o quanto antes</span>
+            </div>
+          </div>
+
+          <div class="channel">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.4-7-10.2a7 7 0 1 1 14 0C19 15.6 12 21 12 21Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            </div>
+            <div>
+              <span class="channel-label">Localização</span>
+              <p class="channel-value">{site.address.city} - {site.address.region}</p>
+              <span class="channel-note">Atendimento para sua região e sob consulta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-aside-note">
+          <strong>Precisa de resposta rápida?</strong><br />
+          Chame no WhatsApp e conte o que você precisa. Se puder, informe o tipo de operação e a aplicação desejada.
+        </div>
+      </aside>
+
+      <div class="form-card">
+        <p class="eyebrow">Envie uma mensagem</p>
+        <h2>Solicite um orçamento ou orientação</h2>
+        <p>Preencha os dados abaixo e retornaremos o contato. Os campos marcados são essenciais para conseguirmos responder.</p>
+
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Nome *</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" />
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa <span class="optional">(opcional)</span></label>
+              <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa" />
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone / WhatsApp *</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000" />
+            </div>
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+            </div>
+            <div class="field full">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option value="Orçamento">Orçamento</option>
+                <option value="Dúvida sobre produtos">Dúvida sobre produtos</option>
+                <option value="Soluções para aquicultura">Soluções para aquicultura</option>
+                <option value="Parceria">Parceria</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="mensagem">Mensagem *</label>
+              <textarea id="mensagem" name="mensagem" required placeholder="Conte o que você precisa, qual é a sua operação e como podemos ajudar."></textarea>
+              <span class="field-hint">Dica: incluir o tipo de uso ajuda a agilizar o atendimento.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+            <p class="form-note">Ao enviar, seu aplicativo de e-mail será aberto com a mensagem pronta para a equipe da {site.name}.</p>
+          </div>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ emailTo: site.email, siteName: site.name }}>
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+
+    function showFeedback(message, type) {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.className = `form-feedback show ${type}`;
+    }
+
+    function isEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nome = String(data.get('nome') || '').trim();
+      const empresa = String(data.get('empresa') || '').trim();
+      const telefone = String(data.get('telefone') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const assunto = String(data.get('assunto') || 'Contato pelo site').trim();
+      const mensagem = String(data.get('mensagem') || '').trim();
+
+      if (!nome || !telefone || !email || !mensagem) {
+        showFeedback('Por favor, preencha os campos obrigatórios para enviar sua mensagem.', 'error');
+        return;
+      }
+      if (!isEmail(email)) {
+        showFeedback('Por favor, informe um e-mail válido para que possamos responder.', 'error');
+        return;
+      }
+
+      const subject = `[Site ${siteName}] ${assunto} - ${nome}`;
+      const body = [
+        `Nome: ${nome}`,
+        `Empresa: ${empresa || 'Não informado'}`,
+        `Telefone/WhatsApp: ${telefone}`,
+        `E-mail: ${email}`,
+        `Assunto: ${assunto}`,
+        '',
+        'Mensagem:',
+        mensagem
+      ].join('\n');
+
+      const mailto = `mailto:${emailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showFeedback('Tudo certo. Seu aplicativo de e-mail será aberto para concluir o envio.', 'success');
+      window.location.href = mailto;
+    });
+  </script>
+</BaseLayout>
+

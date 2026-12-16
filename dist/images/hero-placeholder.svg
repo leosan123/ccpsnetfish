@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Rede de pesca sobre a água">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fc5d6"/>
+      <stop offset="55%" stop-color="#c9dde6"/>
+      <stop offset="100%" stop-color="#8fb3bf"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ea3b5"/>
+      <stop offset="100%" stop-color="#3f7f95"/>
+    </linearGradient>
+    <pattern id="mesh" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(18 0 0)">
+      <path d="M0 35h70M35 0v70" stroke="#F2F8FA" stroke-opacity="0.55" stroke-width="1.4"/>
+      <path d="M0 0l70 70M70 0L0 70" stroke="#F2F8FA" stroke-opacity="0.28" stroke-width="1.1"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.06 0" result="a"/>
+      <feBlend in="SourceGraphic" in2="a" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <g filter="url(#grain)">
+    <ellipse cx="860" cy="170" rx="180" ry="120" fill="#F3EFE6" fill-opacity="0.55"/>
+    <ellipse cx="860" cy="170" rx="130" ry="86" fill="#F7F2E7" fill-opacity="0.45"/>
+    <path d="M0 430 C 180 400, 320 455, 520 430 C 760 400, 920 470, 1200 430 L1200 900 L0 900 Z" fill="url(#water)"/>
+    <path d="M0 520 C 160 500, 340 545, 560 520 C 780 495, 960 545, 1200 515" fill="none" stroke="#D7EAF0" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M0 590 C 180 570, 360 610, 580 585 C 800 560, 980 605, 1200 580" fill="none" stroke="#D7EAF0" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M0 660 C 200 640, 380 680, 600 655 C 820 630, 990 675, 1200 650" fill="none" stroke="#D7EAF0" stroke-opacity="0.25" stroke-width="2"/>
+    <g opacity="0.9">
+      <path d="M-20 120 L430 0 L760 520 L120 760 Z" fill="url(#mesh)"/>
+      <path d="M-20 120 L430 0 L760 520 L120 760 Z" fill="none" stroke="#EDF6F8" stroke-opacity="0.55" stroke-width="3"/>
+    </g>
+    <g stroke="#EAF4F7" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round">
+      <path d="M420 10 L810 560"/>
+      <path d="M-30 140 L150 790"/>
+      <path d="M-30 140 L430 10"/>
+    </g>
+    <g fill="#DCEBEF" fill-opacity="0.7">
+      <circle cx="250" cy="250" r="5"/><circle cx="390" cy="210" r="5"/><circle cx="530" cy="330" r="5"/>
+      <circle cx="320" cy="420" r="5"/><circle cx="170" cy="470" r="5"/><circle cx="470" cy="520" r="5"/>
+    </g>
+    <path d="M760 560 C 860 520, 960 610, 1080 560" fill="none" stroke="#DCEEF2" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <rect width="1200" height="900" fill="#16384A" fill-opacity="0.08"/>
+</svg>
