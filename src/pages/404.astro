@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description={`A página solicitada não foi encontrada no site da ${site.name}.`}
+  noindex
+>
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Erro 404</p>
+      <h1>Página não encontrada.</h1>
+      <p>
+        O endereço que você tentou acessar não existe ou foi movido. Volte para a página inicial ou navegue
+        pelas seções do site para encontrar o que precisa.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/">Voltar para o início</a>
+        <a class="btn btn-outline-light" href="/contato/">Fale com a equipe</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

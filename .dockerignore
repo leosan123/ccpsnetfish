@@ -1,0 +1,17 @@
+.git
+.gitignore
+.github
+.astro
+.vscode
+.idea
+node_modules
+dist
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+.wrangler
+wrangler.jsonc
+README.md
+Dockerfile
+.dockerignore
