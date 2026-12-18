@@ -1,7 +1,7 @@
 export const site = {
   name: 'CCPS NetFish',
   legalName: 'CCPS NetFish',
-  url: 'https://www.ccpsnetfish.com',
+  url: 'https://ccpsnetfish.8.229.33.187.nip.io',
   lang: 'pt-BR',
   locale: 'pt_BR',
   titleDefault: 'CCPS NetFish | Soluções profissionais para pesca e aquicultura',

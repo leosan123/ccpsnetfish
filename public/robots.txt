@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ccpsnetfish.com/sitemap-index.xml
+Sitemap: https://ccpsnetfish.8.229.33.187.nip.io/sitemap-index.xml
